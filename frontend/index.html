@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevPulse — Issue & Task Triage</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>DevPulse</h1>
+        <p class="subtitle">Lightweight Issue &amp; Task Triage Board</p>
+      </div>
+      <div class="stats" id="stats" aria-live="polite">
+        <span class="pill">Total: <strong id="stat-total">0</strong></span>
+        <span class="pill open">Open: <strong id="stat-open">0</strong></span>
+        <span class="pill progress">In Progress: <strong id="stat-progress">0</strong></span>
+        <span class="pill done">Done: <strong id="stat-done">0</strong></span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>New Task</h2>
+        <form id="task-form" novalidate>
+          <label>
+            Title
+            <input type="text" id="title" name="title" placeholder="e.g., Fix mobile navbar overflow" maxlength="140" required />
+          </label>
+          <label>
+            Description
+            <textarea id="description" name="description" rows="3" placeholder="Steps to reproduce or acceptance criteria..."></textarea>
+          </label>
+          <div class="row">
+            <label>
+              Priority
+              <select id="priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select id="status" name="status">
+                <option value="open" selected>Open</option>
+                <option value="in_progress">In Progress</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+          </div>
+          <p class="error" id="form-error" role="alert"></p>
+          <button type="submit" class="btn-primary">Create Task</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <input type="search" id="search" placeholder="Search title or description..." aria-label="Search tasks" />
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="">All Statuses</option>
+            <option value="open">Open</option>
+            <option value="in_progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+          <select id="filter-priority" aria-label="Filter by priority">
+            <option value="">All Priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+        <p id="empty-state" class="empty" hidden>No matching tasks yet. Create one on the left to get started.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
